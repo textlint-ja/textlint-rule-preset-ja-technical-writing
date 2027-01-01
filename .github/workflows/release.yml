@@ -32,7 +32,7 @@ jobs:
       release-url: ${{ steps.create-release.outputs.url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -58,11 +58,11 @@ jobs:
 
       - name: Setup Node.js
         if: steps.tag-check.outputs.exists == 'false'
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Release workflow should not use cache for avoiding cache poisoning
-          # OIDC trusted publishing requires npm 11.5.1+ (bundled with Node.js 24)
-          node-version: 24
+          # OIDC trusted publishing requires npm 11.5.1+ (bundled with Node.js 24+)
+          node-version: 26
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
 
@@ -71,7 +71,7 @@ jobs:
 
       # Stage the package on npm. A maintainer approves it with 2FA to publish it.
       # https://docs.npmjs.com/staged-publishing
-      # Requires npm 11.15.0+ (bundled with Node.js 24)
+      # Requires npm 11.15.0+ (bundled with Node.js 24+)
       - name: Stage publish to npm
         if: steps.tag-check.outputs.exists == 'false'
         run: npm stage publish --access public
